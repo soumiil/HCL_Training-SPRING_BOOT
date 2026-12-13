@@ -1,0 +1,56 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<beans xmlns="http://www.springframework.org/schema/beans"
+       xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+       xsi:schemaLocation="
+        http://www.springframework.org/schema/beans http://www.springframework.org/schema/beans/spring-beans.xsd">
+
+<!--    CONSTRUCTOR INJECTION -->
+
+<!--    <bean class="com.jecrcfoundation.OrderService" id="orderService" name="orderServiceBean, orderServiceBean1, orderServiceBean2"/>-->
+<!--    <bean  id="orderService" class="com.jecrcfoundation.OrderService">-->
+<!--        <constructor-arg ref="paymentService" />-->
+<!--    </bean>-->
+<!--    <bean class="com.jecrcfoundation.PaymentService" id="paymentService">-->
+<!--        <constructor-arg value = "UPI" index="0"/>-->
+<!--        <constructor-arg value = "3" index="1"/>-->
+<!--    </bean>-->
+
+<!--    SETTER INJECTION -->
+
+<!--    <bean  id="orderService" class="com.jecrcfoundation.OrderService">-->
+<!--        <property name="paymentService" ref="paymentService" />-->
+<!--    </bean>-->
+<!--    <bean class="com.jecrcfoundation.PaymentService" id="paymentService">-->
+<!--        <property name="type" value="UPI"/>-->
+<!--        <property name="retryCount" value="3"/>-->
+<!--    </bean>-->
+
+<!--    Access through interface -->
+
+<!--    <bean id="upiPaymentService" class="com.jecrcfoundation.payment.UpiPaymentService"/>-->
+<!--    <bean id="cardPaymentService" class="com.jecrcfoundation.payment.CardPaymentService"/>-->
+<!--    <bean id="orderService" class="com.jecrcfoundation.OrderService">-->
+<!--        <constructor-arg ref="upiPaymentService"/>-->
+<!--    </bean>-->
+
+<!--    LIST / MAP FIELD INJECTION -->
+
+<!--    <bean id="userService" class="com.jecrcfoundation.UserService" scope="prototype">-->
+<!--        <constructor-arg name="usernames">-->
+<!--&lt;!&ndash;            <list>&ndash;&gt;-->
+<!--&lt;!&ndash;                <value>Bob</value>&ndash;&gt;-->
+<!--&lt;!&ndash;                <value>John</value>&ndash;&gt;-->
+<!--&lt;!&ndash;                <value>Alice</value>&ndash;&gt;-->
+<!--&lt;!&ndash;            </list>&ndash;&gt;-->
+<!--            <map>-->
+<!--                <entry key="1" value="John"/>-->
+<!--                <entry key="2" value="Alice"/>-->
+<!--            </map>-->
+<!--        </constructor-arg>-->
+<!--    </bean>-->
+
+<!--    DESTROY BEAN METHOD -->
+    <bean id="userService" class="com.jecrcfoundation.UserService" init-method="init" destroy-method="cleanUp">
+    </bean>
+
+</beans>
